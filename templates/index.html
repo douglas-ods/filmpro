@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FilmPro — Recomendações de Filmes com IA</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- ============ main-header ============ -->
+  <header class="main-header" role="banner">
+    <div class="logo" aria-label="FilmPro">
+      FILM<span>PRO</span>
+    </div>
+    <nav class="menu-navigation" aria-label="Navegação principal">
+      <span style="font-size:1.3rem; color: var(--nflx-text-muted);">Powered by GPT-4o-mini</span>
+    </nav>
+  </header>
+
+  <!-- ============ billboard (hero search) ============ -->
+  <section class="billboard" aria-labelledby="hero-heading">
+    <h1 class="billboard-title" id="hero-heading">
+      Descubra seu próximo<br/><em>filme favorito</em>
+    </h1>
+    <p class="billboard-subtitle">
+      Descreva o que você quer assistir. Nossa IA curadoria os melhores filmes para você.
+    </p>
+
+    <form class="search-form" id="search-form" novalidate>
+      <label class="visually-hidden" for="query-input">Suas preferências de filme</label>
+      <input
+        class="search-input"
+        id="query-input"
+        type="text"
+        placeholder="Ex: filmes de ação épicos como Star Wars…"
+        autocomplete="off"
+        maxlength="300"
+        required
+      />
+      <button class="search-btn" id="search-btn" type="submit">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Buscar
+      </button>
+    </form>
+  </section>
+
+  <!-- ============ Área principal ============ -->
+  <main id="main-content">
+
+    <!-- Estado inicial / vazio -->
+    <div class="empty-state" id="empty-state">
+      <div class="empty-icon" aria-hidden="true">🎬</div>
+      <h3>Pronto para explorar?</h3>
+      <p>Digite suas preferências acima e receba recomendações personalizadas.</p>
+    </div>
+
+    <!-- Loading state -->
+    <div class="loading-state" id="loading-state" role="status" aria-live="polite" aria-label="Buscando recomendações">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Consultando nossa IA curadoria…</p>
+      <!-- Skeleton cards -->
+      <div class="lolomoRow" aria-hidden="true">
+        <div class="row-with-x-columns" id="skeleton-grid"></div>
+      </div>
+    </div>
+
+    <!-- Error state -->
+    <div class="error-state" id="error-state" role="alert" aria-live="assertive">
+      <div class="error-icon" aria-hidden="true">⚠️</div>
+      <p id="error-message">Ocorreu um erro ao buscar as recomendações.</p>
+    </div>
+
+    <!-- Results -->
+    <section class="lolomoRow" id="results-section" aria-labelledby="results-heading" hidden>
+      <h2 class="lolomoRow_title" id="results-heading">
+        Recomendações para você
+        <span class="badge" id="results-count" aria-live="polite"></span>
+      </h2>
+      <div class="row-with-x-columns" id="cards-grid" role="list"></div>
+    </section>
+
+  </main>
+
+  <!-- ============ member-footer ============ -->
+  <footer class="member-footer" role="contentinfo">
+    <p class="member-footer-copyright">
+      FilmPro &copy; 2026 &mdash; Dados fornecidos por OMDB API &amp; OpenAI GPT-4o-mini
+    </p>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
